@@ -2,8 +2,17 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Blöf!</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Blöf! — Online Kart Oyunu</title>
+<!-- PWA -->
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#2b0c0c">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Blöf!">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -793,30 +802,27 @@ var YELL_BUF=null;var YELL_LOADING=false;
 function loadYell(){
   if(YELL_BUF||YELL_LOADING||!SND.ctx)return;
   YELL_LOADING=true;
-  console.log('[yell] loading audio buffer...');
   try{
     var b64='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';
     var bin=atob(b64);
     var ab=new ArrayBuffer(bin.length);
     var u8=new Uint8Array(ab);
     for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
-    SND.ctx.decodeAudioData(ab,function(buf){YELL_BUF=buf;YELL_LOADING=false;console.log('[yell] loaded OK, duration:',buf.duration);},function(err){YELL_LOADING=false;console.warn('[yell] decode fail',err);});
-  }catch(e){YELL_LOADING=false;console.warn('yell load fail',e);}
+    SND.ctx.decodeAudioData(ab,function(buf){YELL_BUF=buf;YELL_LOADING=false;},function(){YELL_LOADING=false;});
+  }catch(e){YELL_LOADING=false;}
 }
 function aggLie(){
-  if(SND.muted||SND.vol<=0||!SND.ctx){console.log('[aggLie] skip: muted/vol/no ctx');return;}
-  console.log('[aggLie] called, YELL_BUF=',!!YELL_BUF,'LOADING=',YELL_LOADING,'SND.vol=',SND.vol,'SND.muted=',SND.muted,'ctx.state=',SND.ctx.state);
+  if(SND.muted||SND.vol<=0||!SND.ctx){return;}
   if(YELL_BUF){
     try{
       // Force resume if suspended
-      if(SND.ctx.state==='suspended'){SND.ctx.resume();console.log('[aggLie] resumed ctx');}
+      if(SND.ctx.state==='suspended'){SND.ctx.resume();}
       var src=SND.ctx.createBufferSource();
       src.buffer=YELL_BUF;
       var g=SND.ctx.createGain();
       g.gain.value=Math.max(0.5,Math.min(1.5,SND.vol*1.3));
       src.connect(g);g.connect(SND.ctx.destination);
       src.start();
-      console.log('[aggLie] started, gain=',g.gain.value);
       return;
     }catch(e){console.warn('yell play fail',e);}
   }
@@ -1030,22 +1036,62 @@ PartyKitNet.prototype.connect=function(){
   var self=this;
   this._myId=null;
   this._lastLobbyMsg=null;
+  this._closed=false;        // kullanıcı bilerek çıktı mı
+  this._wasConnected=false;  // en az bir kez bağlandık mı (reconnect kararı için)
+  this._retries=0;
   var name=encodeURIComponent(PROFILE.name||'Sen');
   var role=this.opts.role||'guest';
   var max=this.opts.maxPlayers||4;
   var mode=this.opts.mode||'classic';
-  var url=PARTYKIT_URL+'/parties/main/'+encodeURIComponent(this.opts.code)
+  this._url=PARTYKIT_URL+'/parties/main/'+encodeURIComponent(this.opts.code)
     +'?name='+name+'&role='+role+'&max='+max+'&mode='+mode;
-  try{
-    this.ws=new WebSocket(url);
-  }catch(e){
-    console.error('WebSocket bağlantı hatası:',e);
-    if(this.opts.onError)this.opts.onError('connect-fail');
+  this._handleLobby=function(m){
+    self.lobby={code:m.code,maxPlayers:m.maxPlayers,mode:m.mode,players:m.players.map(function(p){return {name:p.name,isMe:p.id===self._myId,isHost:p.isHost,id:p.id};}),isHost:self.amHost(m.players)};
+    self.opts.onLobby(self.lobby);
+  };
+  this._open();
+};
+// Heartbeat: mobilde boşta kalan bağlantıların düşmesini engeller
+PartyKitNet.prototype._startHeartbeat=function(){
+  var self=this;this._stopHeartbeat();
+  this._hb=setInterval(function(){
+    if(self.ws&&self.ws.readyState===1){try{self.ws.send(JSON.stringify({type:'ping'}));}catch(e){}}
+  },25000);
+};
+PartyKitNet.prototype._stopHeartbeat=function(){if(this._hb){clearInterval(this._hb);this._hb=null;}};
+// Exponential backoff ile yeniden bağlan
+PartyKitNet.prototype._scheduleReconnect=function(){
+  var self=this;
+  if(this._closed)return;
+  if(this._retries>=6){ // ~ son deneme
+    if(this.opts.onError)this.opts.onError('reconnect-failed');
     return;
   }
-  this.ws.onopen=function(){self.connected=true;};
+  var delay=Math.min(16000,1000*Math.pow(2,this._retries));
+  this._retries++;
+  if(this.opts.onReconnecting)this.opts.onReconnecting(this._retries);
+  this._rt=setTimeout(function(){if(!self._closed)self._open();},delay);
+};
+PartyKitNet.prototype._open=function(){
+  var self=this;
+  try{
+    this.ws=new WebSocket(this._url);
+  }catch(e){
+    if(this._wasConnected){this._scheduleReconnect();}
+    else if(this.opts.onError){this.opts.onError('connect-fail');}
+    return;
+  }
+  this.ws.onopen=function(){
+    self.connected=true;
+    var reconnected=self._wasConnected;
+    self._wasConnected=true;
+    self._retries=0;
+    self._startHeartbeat();
+    if(reconnected&&self.opts.onReconnect)self.opts.onReconnect();
+  };
   this.ws.onmessage=function(ev){
     var m;try{m=JSON.parse(ev.data);}catch(e){return;}
+    if(m.type==='pong')return;
     if(m.type==='hello'){
       self._myId=m.id;
       if(self._lastLobbyMsg)self._handleLobby(self._lastLobbyMsg);
@@ -1056,20 +1102,20 @@ PartyKitNet.prototype.connect=function(){
       self.handleStart(m);
     }else if(m.type==='error'){
       if(self.opts.onError)self.opts.onError(m.reason);
-      console.warn('Server hata:',m.reason);
     }else{
       if(self.opts.onMsg)self.opts.onMsg(m);
     }
   };
-  this._handleLobby=function(m){
-    self.lobby={code:m.code,maxPlayers:m.maxPlayers,mode:m.mode,players:m.players.map(function(p){return {name:p.name,isMe:p.id===self._myId,isHost:p.isHost,id:p.id};}),isHost:self.amHost(m.players)};
-    self.opts.onLobby(self.lobby);
+  this.ws.onclose=function(){
+    self.connected=false;
+    self._stopHeartbeat();
+    if(self._closed)return;                  // bilerek çıkıldı
+    if(self._wasConnected){self._scheduleReconnect();}  // kopma → yeniden dene
+    else if(self.opts.onError){self.opts.onError('socket-error');}
   };
-  this.ws.onclose=function(){self.connected=false;};
   this.ws.onerror=function(e){
-    console.warn('WS error:',e);
-    if(self.connected||self._myId)return; // zaten bağlandıysak yoksay
-    if(self.opts.onError)self.opts.onError('socket-error');
+    if(self.connected||self._myId)return; // zaten bağlandıysak onclose halleder
+    if(!self._wasConnected&&self.opts.onError)self.opts.onError('socket-error');
   };
 };
 PartyKitNet.prototype.myIndex=function(players){
@@ -1085,7 +1131,13 @@ PartyKitNet.prototype.amHost=function(players){
 PartyKitNet.prototype.handleStart=function(m){
   var R=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
   var SU=['\u2660','\u2665','\u2666','\u2663'];
-  var seed=m.seed||Date.now();
+  // Server seed göndermezse: oda kodundan deterministik tohum türet (tüm client'lar aynı desteyi karar).
+  var seed=m.seed;
+  if(!seed){
+    var code=(m.code||this.opts.code||'BLOF');var hs=0;
+    for(var ci=0;ci<code.length;ci++){hs=((hs<<5)-hs+code.charCodeAt(ci))|0;}
+    seed=Math.abs(hs)||1;
+  }
   function rng(){seed=(seed*9301+49297)%233280;return seed/233280;}
   var deck=[];for(var i=0;i<R.length;i++)for(var j=0;j<SU.length;j++)deck.push({r:R[i],s:SU[j]});
   for(var k=deck.length-1;k>0;k--){var x=Math.floor(rng()*(k+1));var t=deck[k];deck[k]=deck[x];deck[x]=t;}
@@ -1108,7 +1160,12 @@ PartyKitNet.prototype.startGame=function(){
 PartyKitNet.prototype.send=function(msg){
   if(this.ws&&this.ws.readyState===1)this.ws.send(JSON.stringify(msg));
 };
-PartyKitNet.prototype.disconnect=function(){this.connected=false;if(this.ws)this.ws.close();};
+PartyKitNet.prototype.disconnect=function(){
+  this._closed=true;this.connected=false;
+  this._stopHeartbeat();
+  if(this._rt){clearTimeout(this._rt);this._rt=null;}
+  if(this.ws)this.ws.close();
+};
 
 var AVATARS={
 0:'<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet"><rect width="200" height="200" fill="#f0d4a8"/><circle cx="100" cy="100" r="100" fill="#f0d4a8"/> <path d="M30 200 Q 100 150 170 200 Z" fill="#a02a2a"/> <path d="M70 175 Q 100 168 130 175 L 130 200 L 70 200 Z" fill="#fbf6e8"/>  <rect x="88" y="125" width="24" height="22" fill="#e6b890"/>  <path d="M50 105 Q 50 60 100 50 Q 150 60 150 110 L 150 150 L 130 130 L 70 130 L 50 150 Z" fill="#3a2418"/>  <ellipse cx="100" cy="100" rx="38" ry="44" fill="#f0d4a8"/>  <path d="M62 80 Q 80 56 100 62 Q 120 54 138 80 Q 130 70 100 75 Q 76 70 62 80 Z" fill="#3a2418"/>  <ellipse cx="86" cy="100" rx="3" ry="4" fill="#1a1a1a"/> <ellipse cx="114" cy="100" rx="3" ry="4" fill="#1a1a1a"/>  <path d="M78 90 Q 86 86 94 90" stroke="#3a2418" stroke-width="2" fill="none" stroke-linecap="round"/> <path d="M106 90 Q 114 86 122 90" stroke="#3a2418" stroke-width="2" fill="none" stroke-linecap="round"/>  <path d="M92 122 Q 100 128 108 122" stroke="#a02a2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>  <circle cx="62" cy="108" r="2.5" fill="#a8852a"/></svg>',
@@ -1227,7 +1284,7 @@ function host(mode){
   var n=PENDING_N||4;PENDING_N=null;
   var code=genCode();
   var Net=window.USE_LOCAL_SIM?LocalSimNet:PartyKitNet;
-  net=new Net({role:'host',code:code,maxPlayers:n,mode:mode||'classic',onLobby:rdLobby,onStart:onlineStart,onMsg:onlineMsg,onError:onlineError});
+  net=new Net({role:'host',code:code,maxPlayers:n,mode:mode||'classic',onLobby:rdLobby,onStart:onlineStart,onMsg:onlineMsg,onError:onlineError,onReconnecting:onReconnecting,onReconnect:onReconnect});
   net.connect();
 }
 
@@ -1236,15 +1293,35 @@ function join(){
   var code=(i.value||'').toUpperCase().trim();
   if(code.length<4){i.style.borderColor='#e24b4a';return;}
   var Net=window.USE_LOCAL_SIM?LocalSimNet:PartyKitNet;
-  net=new Net({role:'guest',code:code,onLobby:rdLobby,onStart:onlineStart,onMsg:onlineMsg,onError:onlineError});
+  net=new Net({role:'guest',code:code,onLobby:rdLobby,onStart:onlineStart,onMsg:onlineMsg,onError:onlineError,onReconnecting:onReconnecting,onReconnect:onReconnect});
   net.connect();
 }
 function onlineError(reason){
+  if(reason==='reconnect-failed'){
+    netToast('Bağlantı yeniden kurulamadı',false);
+    alert('Çevrimiçi hata: Bağlantı koptu, yeniden bağlanılamadı.');ww();return;
+  }
   // Sadece çevrimiçi modda ya da lobi açıkken alert göster
   if(s&&!s.online)return;
   alert('Çevrimiçi hata: '+(reason==='full'?'Oda dolu':reason==='started'?'Oyun başlamış':reason==='connect-fail'?'Sunucuya bağlanılamadı (PartyKit server çalışıyor mu?)':reason==='socket-error'?'Bağlantı hatası':reason));
   ww();
 }
+// Bloklamayan küçük bilgi şeridi (yeniden bağlanma vb.)
+var _toastT=null;
+function netToast(msg,sticky){
+  var el=document.getElementById('netToast');
+  if(!el){
+    el=document.createElement('div');el.id='netToast';
+    el.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:rgba(43,12,12,0.95);color:#f7f3e4;border:1px solid #c8a03c;border-radius:10px;padding:9px 16px;font-size:13px;font-family:-apple-system,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,0.5);transition:opacity .25s;opacity:0';
+    document.body.appendChild(el);
+  }
+  el.textContent=msg;el.style.opacity='1';
+  if(_toastT){clearTimeout(_toastT);_toastT=null;}
+  if(!sticky){_toastT=setTimeout(function(){el.style.opacity='0';},2200);}
+}
+function netToastHide(){var el=document.getElementById('netToast');if(el)el.style.opacity='0';}
+function onReconnecting(n){netToast('Bağlantı koptu, yeniden bağlanılıyor… ('+n+')',true);}
+function onReconnect(){netToast('Yeniden bağlanıldı ✓',false);}
 
 function lobSlotHTML(i,pl){
   var cls=pl?'slot full':'slot empty';
@@ -2146,5 +2223,17 @@ if(!checkInviteLink())ww();
 setTimeout(function(){var sp=document.getElementById('splash');if(sp&&sp.parentNode)sp.parentNode.removeChild(sp);},3100);
 })();
 </script>
+<!-- Service worker (PWA: kurulabilirlik + hızlı/offline açılış) -->
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('/sw.js').catch(function(){});
+  });
+}
+</script>
+<!-- Cloudflare Web Analytics — ücretsiz, çerezsiz. Token'ı CF panelinden alıp aşağıya yapıştır.
+     (Alternatif: Cloudflare Pages panelinden "Web Analytics" otomatik enjeksiyonunu açarsan bu satır gereksiz.)
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "BURAYA_TOKEN"}'></script>
+-->
 </body>
 </html>
