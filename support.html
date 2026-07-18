@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Destek — Blöf!</title>
+<meta name="description" content="Blöf! kart oyunu destek ve yardım sayfası. / Support and help for the Blöf! card game.">
+<meta name="theme-color" content="#2b0c0c">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#1a0808;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#e9e2d4;-webkit-text-size-adjust:100%}
+body{background:radial-gradient(ellipse at 50% 0%,#5a1d1d 0%,#3a1010 35%,#1a0808 80%) no-repeat;background-attachment:fixed;min-height:100vh;line-height:1.65;padding:calc(20px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))}
+.wrap{max-width:660px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.brand{font-family:'EB Garamond',serif;font-style:italic;font-weight:600;font-size:30px;color:#f0e8d4;text-decoration:none;letter-spacing:0.5px;text-shadow:0 2px 8px rgba(0,0,0,0.5)}
+.brand .dot{color:#d4af37}
+.back{font-size:13px;color:#d9c98f;text-decoration:none;border:1px solid rgba(212,175,55,0.4);border-radius:20px;padding:6px 14px;white-space:nowrap;transition:background .15s}
+.back:hover{background:rgba(212,175,55,0.12)}
+.langbar{display:inline-flex;gap:4px;background:rgba(0,0,0,0.3);border:1px solid rgba(212,175,55,0.3);border-radius:20px;padding:3px;margin-bottom:26px}
+.langbar button{border:none;background:transparent;color:#c9bda0;font-size:13px;font-weight:600;padding:6px 16px;border-radius:16px;cursor:pointer;font-family:inherit;transition:all .15s}
+.langbar button.on{background:linear-gradient(180deg,#d4af37,#a8852a);color:#2b0c0c}
+h1{font-family:'EB Garamond',serif;font-weight:600;font-size:32px;color:#f0e8d4;margin:0 0 4px}
+.eff{font-size:13px;color:#b39d6e;margin:0 0 26px}
+h2{font-family:'EB Garamond',serif;font-weight:600;font-size:21px;color:#e8c44d;margin:30px 0 8px;border-bottom:1px solid rgba(212,175,55,0.18);padding-bottom:6px}
+p,li{font-size:15.5px;color:#e0d8c8}
+a{color:#e8c44d}
+ul{padding-left:20px}
+li{margin-bottom:7px}
+.contact{display:block;background:linear-gradient(180deg,rgba(212,175,55,0.16),rgba(212,175,55,0.06));border:1px solid rgba(212,175,55,0.35);border-radius:16px;padding:20px;margin:18px 0 8px;text-align:center;text-decoration:none;color:#f0e8d4}
+.contact .lbl{font-size:13px;color:#c9bda0;display:block;margin-bottom:4px}
+.contact .mail{font-family:'EB Garamond',serif;font-size:22px;font-weight:600;color:#e8c44d;word-break:break-all}
+.q{font-weight:700;color:#f0e8d4;margin:18px 0 2px}
+.a{margin:0 0 4px;color:#d8cfbc}
+.foot{margin-top:40px;padding-top:18px;border-top:1px solid rgba(212,175,55,0.18);font-size:13px;color:#a8956a;text-align:center}
+.foot a{color:#d9c98f}
+[data-lang]{display:none}
+body.tr [data-lang="tr"]{display:block}
+body.en [data-lang="en"]{display:block}
+@media(max-width:480px){h1{font-size:27px}.brand{font-size:26px}}
+</style>
+</head>
+<body class="tr">
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/">Blöf<span class="dot">!</span></a>
+    <a class="back" href="/" data-lang="tr">← Oyuna dön</a>
+    <a class="back" href="/" data-lang="en" style="display:none">← Back to game</a>
+  </div>
+  <div class="langbar">
+    <button id="btr" class="on" onclick="setLang('tr')">Türkçe</button>
+    <button id="ben" onclick="setLang('en')">English</button>
+  </div>
+
+  <!-- ================= TÜRKÇE ================= -->
+  <div data-lang="tr">
+    <h1>Destek</h1>
+    <p class="eff">Yardıma mı ihtiyacın var? Doğru yerdesin.</p>
+
+    <a class="contact" href="mailto:onur.ilgin.mail@gmail.com?subject=Bl%C3%B6f%20Destek">
+      <span class="lbl">Bize e-posta gönder</span>
+      <span class="mail">onur.ilgin.mail@gmail.com</span>
+    </a>
+    <p style="text-align:center;font-size:13px;color:#b39d6e">Genellikle 2–3 iş günü içinde yanıt veriyoruz.</p>
+
+    <h2>Sık Sorulan Sorular</h2>
+
+    <p class="q">Blöf! nasıl oynanır?</p>
+    <p class="a">Elindeki kartları kapalı olarak, iddia ettiğin bir rank ile masaya atarsın. Blöf yaptığından şüphelenen rakip “Blöf!” diyebilir. Yakalanırsan destedeki kartları alırsın; rakip yanılırsa kartları o alır. Tüm kartlarından ilk kurtulan kazanır.</p>
+
+    <p class="q">Çevrimdışı oynayabilir miyim?</p>
+    <p class="a">Evet. “Çevrimdışı oyna” ile internet olmadan bilgisayara (yapay zekâ rakiplere) karşı oynayabilirsin.</p>
+
+    <p class="q">Arkadaşımla nasıl oynarım?</p>
+    <p class="a">“Çevrimiçi oyna → Oda kur” ile bir oda kodu oluştur ve arkadaşına gönder. O da “Odaya katıl” ile kodu girerek bağlanır.</p>
+
+    <p class="q">Verilerim güvende mi?</p>
+    <p class="a">Kesinlikle. Hiçbir kişisel veri toplamıyoruz. Ayrıntılar için <a href="/privacy.html">Gizlilik Politikası</a>.</p>
+
+    <p class="q">Bir hata (bug) buldum, ne yapmalıyım?</p>
+    <p class="a">Yukarıdaki e-posta adresine yaz. Cihazını (iPhone/Android), işletim sistemi sürümünü ve sorunun ne zaman oluştuğunu belirtirsen daha hızlı çözeriz.</p>
+
+    <p class="q">Jetonlarım kayboldu / sıfırlandı.</p>
+    <p class="a">Jetonlar cihazında yerel olarak saklanır. Tarayıcı verilerini temizlersen veya uygulamayı silersen sıfırlanabilir. Jetonların gerçek para değeri yoktur.</p>
+  </div>
+
+  <!-- ================= ENGLISH ================= -->
+  <div data-lang="en">
+    <h1>Support</h1>
+    <p class="eff">Need help? You're in the right place.</p>
+
+    <a class="contact" href="mailto:onur.ilgin.mail@gmail.com?subject=Bl%C3%B6f%20Support">
+      <span class="lbl">Email us</span>
+      <span class="mail">onur.ilgin.mail@gmail.com</span>
+    </a>
+    <p style="text-align:center;font-size:13px;color:#b39d6e">We usually reply within 2–3 business days.</p>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <p class="q">How do I play Blöf!?</p>
+    <p class="a">You play cards face-down onto the table while claiming a rank. A suspicious opponent can call “Bluff!”. If you're caught, you take the pile; if the opponent is wrong, they take it. The first player to get rid of all their cards wins.</p>
+
+    <p class="q">Can I play offline?</p>
+    <p class="a">Yes. Choose “Play offline” to play against the computer (AI opponents) without an internet connection.</p>
+
+    <p class="q">How do I play with a friend?</p>
+    <p class="a">Choose “Play online → Create room” to generate a room code and share it. Your friend joins via “Join room” by entering the code.</p>
+
+    <p class="q">Is my data safe?</p>
+    <p class="a">Absolutely. We collect no personal data. See our <a href="/privacy.html">Privacy Policy</a> for details.</p>
+
+    <p class="q">I found a bug — what should I do?</p>
+    <p class="a">Email the address above. Telling us your device (iPhone/Android), OS version, and when the issue happened helps us fix it faster.</p>
+
+    <p class="q">My chips disappeared / reset.</p>
+    <p class="a">Chips are stored locally on your device. Clearing your browser data or uninstalling the app may reset them. Chips have no real-money value.</p>
+  </div>
+
+  <div class="foot">
+    © 2026 Onur İlgın · Blöf! · <a href="/privacy.html">Gizlilik / Privacy</a> · <a href="/terms.html">Kullanım Şartları / Terms</a>
+  </div>
+</div>
+<script>
+function setLang(l){
+  document.body.className=l;
+  document.documentElement.lang=l;
+  document.getElementById('btr').classList.toggle('on',l==='tr');
+  document.getElementById('ben').classList.toggle('on',l==='en');
+  document.querySelectorAll('.back[data-lang]').forEach(function(a){a.style.display=a.getAttribute('data-lang')===l?'':'none';});
+  try{localStorage.setItem('blofLang',l);}catch(e){}
+}
+try{var sl=localStorage.getItem('blofLang');if(sl==='en')setLang('en');}catch(e){}
+</script>
+</body>
+</html>

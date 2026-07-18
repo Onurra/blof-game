@@ -17,7 +17,7 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 html,body{margin:0;padding:0;background:#000;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif;color:#e8e8e8;height:100vh;overflow:hidden;display:flex;align-items:flex-start;justify-content:center;overflow-x:hidden}
-.gw{max-width:440px;width:100%;background:radial-gradient(ellipse at 50% 0%,#5a1d1d 0%,#3a1010 35%,#1a0808 80%);min-height:100vh;height:100vh;padding:10px;position:relative;overflow:hidden;display:flex;flex-direction:column;box-sizing:border-box}
+.gw{max-width:440px;width:100%;background:radial-gradient(ellipse at 50% 0%,#5a1d1d 0%,#3a1010 35%,#1a0808 80%);min-height:100vh;height:100vh;padding:10px;padding-top:calc(10px + env(safe-area-inset-top));padding-right:calc(10px + env(safe-area-inset-right));padding-bottom:calc(10px + env(safe-area-inset-bottom));padding-left:calc(10px + env(safe-area-inset-left));position:relative;overflow:hidden;display:flex;flex-direction:column;box-sizing:border-box}
 .gw > .menb{flex-shrink:0}
 .gw > .tb{flex-shrink:0}
 .gw > .gtable{flex:1 1 auto;min-height:0;max-height:none;aspect-ratio:auto;margin-bottom:8px}
@@ -30,7 +30,7 @@ html,body{margin:0;padding:0;background:#000;font-family:-apple-system,BlinkMacS
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
 @keyframes glow{0%,100%{box-shadow:0 0 0 2px rgba(80,200,120,0.6),0 0 24px rgba(80,200,120,0.4)}50%{box-shadow:0 0 0 2px rgba(80,200,120,0.9),0 0 36px rgba(80,200,120,0.55)}}
 @keyframes da{0%,33%{content:'.'}34%,66%{content:'..'}67%,100%{content:'...'}}
-.welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:8px;text-align:center;padding:14px 20px;animation:fadeIn .5s ease-out}
+.welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:8px;text-align:center;padding:calc(14px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));animation:fadeIn .5s ease-out}
 .wt{font-family:'EB Garamond',Garamond,serif;font-style:italic;font-size:60px;font-weight:700;letter-spacing:2px;background:linear-gradient(180deg,#ffe27a 0%,#e8c44d 50%,#a87f1f 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 18px rgba(232,196,77,0.45));line-height:1}
 .ws{font-size:11px;color:#fbf6e8;opacity:0.5;margin-top:-2px;letter-spacing:2.5px;text-transform:uppercase;font-weight:500}
 .ob{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:#5fd478;background:rgba(80,200,120,0.15);border:1px solid rgba(80,200,120,0.4);border-radius:100px;padding:5px 12px;margin-top:4px;font-weight:600}
@@ -42,7 +42,7 @@ html,body{margin:0;padding:0;background:#000;font-family:-apple-system,BlinkMacS
 .pcbtn:active{transform:scale(0.96);border-color:#5fd478;box-shadow:0 2px 6px rgba(0,0,0,0.4),0 0 16px rgba(80,200,120,0.25)}
 .pcbtn .num{font-size:24px;font-weight:800;color:#e8c44d;display:block;margin-bottom:2px;line-height:1}
 .pcbtn .lbl{font-size:11px;color:#8a9099;font-weight:500;text-transform:uppercase;letter-spacing:1px}
-.tb{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding:0 6px 0 50px;font-size:12px;color:#8a9099;animation:fadeIn .4s ease-out;min-height:30px}
+.tb{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding:0 46px 0 50px;font-size:12px;color:#8a9099;animation:fadeIn .4s ease-out;min-height:30px}
 .rp{background:linear-gradient(180deg,#2a1818 0%,#1a0a0a 100%);border:1px solid #4a2020;border-radius:100px;padding:6px 16px;font-weight:700;font-size:15px;color:#f0d060;box-shadow:0 2px 6px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.08);font-family:'EB Garamond',serif;font-style:italic}
 .opps{display:flex;gap:8px;margin-bottom:16px;padding:0 4px;justify-content:center;flex-wrap:wrap;animation:fadeIn .4s ease-out}
 .opps.c4,.opps.c5{justify-content:center;row-gap:10px}
@@ -166,14 +166,14 @@ html,body{margin:0;padding:0;background:#000;font-family:-apple-system,BlinkMacS
 .cdn.s1{width:58px;height:58px;font-size:30px;background:radial-gradient(circle at 35% 30%,#ff4444,#900808);border:2.5px solid rgba(255,140,140,1);box-shadow:0 0 32px rgba(255,50,50,0.9),0 0 12px rgba(255,80,80,0.7),0 3px 8px rgba(0,0,0,0.5),inset 0 -2px 3px rgba(0,0,0,0.3);color:#fff;animation:cdpop .3s cubic-bezier(0.3,1.4,0.5,1),cdgl 0.7s ease-in-out infinite alternate .3s}
 @keyframes shk{0%,100%{transform:translate3d(0,0,0)}25%{transform:translate3d(-1.5px,0,0)}75%{transform:translate3d(1.5px,0,0)}}
 .gw.shk{animation:shk 0.25s ease-in-out}
-.menb{position:absolute;top:14px;left:14px;width:40px;height:40px;border-radius:50%;background:linear-gradient(180deg,#fbf6e8 0%,#f0e8d4 100%);border:1.5px solid #1a1a1a;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:50;box-shadow:0 3px 8px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.5);color:#161311;font-size:18px;transition:all .15s}
+.menb{position:absolute;top:calc(14px + env(safe-area-inset-top));left:calc(14px + env(safe-area-inset-left));width:40px;height:40px;border-radius:50%;background:linear-gradient(180deg,#fbf6e8 0%,#f0e8d4 100%);border:1.5px solid #1a1a1a;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:50;box-shadow:0 3px 8px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.5);color:#161311;font-size:18px;transition:all .15s}
 .menb::before{content:'';position:absolute;inset:2px;border:0.5px solid #a8852a;border-radius:50%;opacity:0.6;pointer-events:none}
 .menb svg{width:20px;height:20px;display:block;position:relative;z-index:1}
 .menb:active{transform:scale(0.94) rotate(20deg)}
 .menb{transition:transform .25s cubic-bezier(0.34,1.56,0.64,1)}
 .shov{position:fixed;inset:0;background:rgba(0,0,0,0.65);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:200;display:flex;align-items:flex-end;justify-content:center;animation:shfade .25s ease-out}
 @keyframes shfade{from{opacity:0}to{opacity:1}}
-.sht{width:100%;max-width:440px;background:linear-gradient(180deg,#fbf6e8 0%,#f0e8d4 100%);border-top-left-radius:20px;border-top-right-radius:20px;border-top:2px solid #1a1a1a;padding:18px 20px 28px;animation:shslide .3s cubic-bezier(0.25,1,0.4,1);position:relative}
+.sht{width:100%;max-width:440px;background:linear-gradient(180deg,#fbf6e8 0%,#f0e8d4 100%);border-top-left-radius:20px;border-top-right-radius:20px;border-top:2px solid #1a1a1a;padding:18px 20px calc(28px + env(safe-area-inset-bottom));animation:shslide .3s cubic-bezier(0.25,1,0.4,1);position:relative}
 .sht::before{content:'';position:absolute;top:6px;left:8px;right:8px;height:2px;background:#a8852a;opacity:0.55;border-radius:1px;pointer-events:none}
 @keyframes shslide{from{transform:translateY(100%)}to{transform:translateY(0)}}
 .shgrip{width:42px;height:4px;background:rgba(26,26,26,0.25);border-radius:2px;margin:0 auto 14px}
@@ -373,6 +373,14 @@ html,body{margin:0;padding:0;background:#000;font-family:-apple-system,BlinkMacS
 .ot.w{background:linear-gradient(180deg,#ffe27a 0%,#e8c44d 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 12px rgba(232,196,77,0.4))}
 .ot.l{color:#c0c8d0}
 .ou{font-size:14px;color:#8a9099;margin-bottom:8px}
+.ostats{width:100%;max-width:320px;background:rgba(0,0,0,0.28);border:1px solid rgba(212,175,55,0.28);border-radius:14px;padding:14px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.05)}
+.osTitle{font-family:'EB Garamond',Garamond,serif;font-style:italic;font-weight:600;font-size:16px;color:#e8c44d;margin-bottom:10px;letter-spacing:0.3px}
+.osRow{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.osRow:last-of-type{border-bottom:none}
+.osRow .l{color:#b8b0a2}
+.osRow .v{color:#fbf6e8;font-weight:700}
+.osBest{margin-top:10px;padding-top:9px;border-top:1px solid rgba(212,175,55,0.2);font-size:13px;color:#d8cfbc}
+.osBest b{color:#ffe27a}
 /* ===== Poker masa düzeni ===== */
 /* gtable = arena (görünmez), içinde gerçek "masa" ortada, avatarlar çevresinde */
 .gtable{
@@ -529,6 +537,27 @@ html,body{margin:0;padding:0;background:#000;font-family:-apple-system,BlinkMacS
 .gt-bubble.chl{background:#e24b4a;color:#fbf6e8;border-color:#4a0a0a}
 .gt-bubble::after{content:'';position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:5px solid #1a1a1a}
 
+/* Emoji reaksiyonları */
+.emob{position:absolute;top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));width:40px;height:40px;border-radius:50%;background:linear-gradient(180deg,#fbf6e8 0%,#f0e8d4 100%);border:1.5px solid #1a1a1a;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:50;box-shadow:0 3px 8px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.5);font-size:20px;line-height:1;padding:0;transition:transform .15s cubic-bezier(0.34,1.56,0.64,1)}
+.emob:active{transform:scale(0.9)}
+.emopop{position:fixed;z-index:9500;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:10px;background:linear-gradient(180deg,#fbf6e8 0%,#f0e8d4 100%);border:1.5px solid #1a1a1a;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,0.55),inset 0 1px 0 rgba(255,255,255,0.5);animation:emopop .22s cubic-bezier(0.25,1.4,0.5,1);transform-origin:top right}
+@keyframes emopop{from{opacity:0;transform:translateY(-8px) scale(0.85)}to{opacity:1;transform:translateY(0) scale(1)}}
+.emopop button{width:42px;height:42px;border:none;background:rgba(168,133,42,0.08);border-radius:12px;font-size:24px;line-height:1;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;transition:transform .12s,background .12s}
+.emopop button:active{transform:scale(0.82);background:rgba(168,133,42,0.22)}
+.emoRx{position:fixed;font-size:40px;line-height:1;z-index:9400;pointer-events:none;filter:drop-shadow(0 3px 7px rgba(0,0,0,0.55));animation:emoRx 2s ease-out forwards;will-change:transform,opacity}
+.emoRx.self{left:50%;bottom:30%;font-size:56px}
+@keyframes emoRx{0%{opacity:0;transform:translate(-50%,4px) scale(0)}12%{opacity:1;transform:translate(-50%,-6px) scale(1.3)}24%{transform:translate(-50%,-9px) scale(1)}75%{opacity:1;transform:translate(-50%,-16px) scale(1)}100%{opacity:0;transform:translate(-50%,-34px) scale(0.85)}}
+@media (prefers-reduced-motion:reduce){
+.emopop{animation:none}
+.emoRx{animation:emoRxRM 2s linear forwards}
+@keyframes emoRxRM{0%{opacity:0}8%{opacity:1}80%{opacity:1}100%{opacity:0}}
+.flyCard{transition:none!important;opacity:0!important}
+}
+
+/* Kart oynama uçuşu: elden/koltuktan masanın ortasına */
+.flyCard{position:fixed;z-index:9300;pointer-events:none;will-change:transform,opacity;transform-origin:50% 50%}
+.flyCard .k{margin:0!important;box-shadow:0 12px 24px rgba(0,0,0,0.6),0 3px 8px rgba(0,0,0,0.4)}
+
 /* Üst koltuklarda baloncuk altta açılsın */
 .gtable.np2 .seat-1 .gt-bubble,
 .gtable.np3 .seat-1 .gt-bubble,
@@ -553,6 +582,8 @@ html,body{margin:0;padding:0;background:#000;font-family:-apple-system,BlinkMacS
 .credit{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:10px;color:rgba(251,246,232,0.4);font-family:'EB Garamond',Garamond,serif;font-style:italic;letter-spacing:0.3px;pointer-events:auto;z-index:1;padding:0 12px}
 .credit a{color:rgba(232,196,77,0.55);text-decoration:none}
 .credit a:hover{color:rgba(232,196,77,0.85);text-decoration:underline}
+.credit .legal{margin-bottom:3px}
+.credit .legal a{color:rgba(232,196,77,0.7)}
 .adban{margin-top:10px;height:60px;background:linear-gradient(180deg,rgba(0,0,0,0.35),rgba(0,0,0,0.15));border:1px dashed rgba(255,255,255,0.12);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#7a6055;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;font-family:-apple-system,sans-serif;position:relative;overflow:hidden}
 .adban::before{content:'reklam alanı';opacity:0.6;font-style:italic;font-family:'EB Garamond',serif;font-size:13px;letter-spacing:0.05em;text-transform:none}
 .lg p{margin:0 0 3px;line-height:1.4}
@@ -1239,7 +1270,7 @@ function ww(){
   net&&net.disconnect&&net.disconnect();net=null;
   var r=document.getElementById('br');if(!r)return;
   var profBtn='<button class="profBtn" onclick="bf.openProf()"><span class="profAv">'+(AVATARS[PROFILE.av]||AVATARS[0])+'</span><span class="profNm">'+esc(PROFILE.name)+'</span><span class="profEdit">\u270e</span></button>';
-  r.innerHTML='<div class="welcome"><div class="wt">BL\u00d6F!</div><div class="ws">Klasik kart oyunu</div>'+profBtn+'<div class="ob"><span class="od"></span>Ho\u015fgeldin</div><div class="wp">Nas\u0131l oynamak istersin?</div><div class="modesel"><button class="modebtn" onclick="bf.mof()"><div class="ic">\ud83e\udd16</div><div class="tx"><div class="ttl">\u00c7evrimd\u0131\u015f\u0131 oyna</div><div class="sub">Bilgisayara kar\u015f\u0131</div></div></button><button class="modebtn online" onclick="bf.mon()"><div class="ic">\ud83c\udf10</div><div class="tx"><div class="ttl">\u00c7evrimi\u00e7i oyna</div><div class="sub">Arkada\u015flar\u0131na kar\u015f\u0131</div></div></button></div></div><div class="credit">\u00a9 2026 Onur \u0130lg\u0131n \u00b7 <a href="mailto:onur.ilgin.mail@gmail.com">onur.ilgin.mail@gmail.com</a></div>';
+  r.innerHTML='<div class="welcome"><div class="wt">BL\u00d6F!</div><div class="ws">Klasik kart oyunu</div>'+profBtn+'<div class="ob"><span class="od"></span>Ho\u015fgeldin</div><div class="wp">Nas\u0131l oynamak istersin?</div><div class="modesel"><button class="modebtn" onclick="bf.mof()"><div class="ic">\ud83e\udd16</div><div class="tx"><div class="ttl">\u00c7evrimd\u0131\u015f\u0131 oyna</div><div class="sub">Bilgisayara kar\u015f\u0131</div></div></button><button class="modebtn online" onclick="bf.mon()"><div class="ic">\ud83c\udf10</div><div class="tx"><div class="ttl">\u00c7evrimi\u00e7i oyna</div><div class="sub">Arkada\u015flar\u0131na kar\u015f\u0131</div></div></button></div></div><div class="credit"><div class="legal"><a href="/privacy.html">Gizlilik</a> \u00b7 <a href="/terms.html">\u015eartlar</a> \u00b7 <a href="/support.html">Destek</a></div>\u00a9 2026 Onur \u0130lg\u0131n \u00b7 <a href="mailto:onur.ilgin.mail@gmail.com">onur.ilgin.mail@gmail.com</a></div>';
 }
 function mof(){
   var r=document.getElementById('br');if(!r)return;
@@ -1312,7 +1343,7 @@ function netToast(msg,sticky){
   var el=document.getElementById('netToast');
   if(!el){
     el=document.createElement('div');el.id='netToast';
-    el.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:rgba(43,12,12,0.95);color:#f7f3e4;border:1px solid #c8a03c;border-radius:10px;padding:9px 16px;font-size:13px;font-family:-apple-system,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,0.5);transition:opacity .25s;opacity:0';
+    el.style.cssText='position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:99999;background:rgba(43,12,12,0.95);color:#f7f3e4;border:1px solid #c8a03c;border-radius:10px;padding:9px 16px;font-size:13px;font-family:-apple-system,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,0.5);transition:opacity .25s;opacity:0';
     document.body.appendChild(el);
   }
   el.textContent=msg;el.style.opacity='1';
@@ -1365,7 +1396,9 @@ function rdLobby(lob){
 function startOnline(){if(net&&net.startGame)net.startGame();}
 
 function onlineStart(initState){
-  s={np:initState.np,mode:initState.mode||'classic',h:initState.h,pl:[],cp:0,cri:0,lp:null,sl:[],ph:'p',go:false,wn:null,lg:[],rv:null,cl:false,gi:s?s.gi+1:1,dec:{},cd:null,online:true,myIdx:initState.myIdx};
+  var oStat={bluffs:0,caught:0,maxPile:0,streak:0,maxStreak:0,succ:[]};
+  for(var osi=0;osi<initState.np;osi++)oStat.succ.push(0);
+  s={np:initState.np,mode:initState.mode||'classic',h:initState.h,pl:[],cp:0,cri:0,lp:null,sl:[],ph:'p',go:false,wn:null,lg:[],rv:null,cl:false,gi:s?s.gi+1:1,dec:{},cd:null,online:true,myIdx:initState.myIdx,stats:oStat};
   // P array'ini gerçek oyuncularla doldur
   P=[];
   if(initState.players&&initState.players.length){
@@ -1411,6 +1444,9 @@ function onlineMsg(m){
       var giB=s.gi;
       setTimeout(function(){if(s.gi!==giB||s.ph!=='c')return;pn();},900);
     }
+  }else if(m.type==='emoji'){
+    if(typeof m.player!=='number')return;
+    showEmoji(m.player,m.emoji);
   }
 }
 
@@ -1419,6 +1455,64 @@ function netSend(msg){
     msg.player=s.myIdx;
     net.send(msg);
   }
+}
+
+// ---- Emoji reaksiyonları ----
+// Not: reaksiyonlar ve popover, gtable yeniden render'larında (updateOpps/rd -> #br innerHTML)
+// silinmesin diye document.body'ye position:fixed olarak eklenir; konum ekran koordinatından hesaplanır.
+var EMOJIS=['😂','🔥','👀','😤','🃏','💀','🤫','👏'];
+function emoBar(ev){
+  if(ev&&ev.stopPropagation)ev.stopPropagation();
+  if(document.querySelector('.emopop')){closeEmoBar();return;}
+  var btn=(ev&&ev.currentTarget)?ev.currentTarget:document.querySelector('.emob');
+  if(!btn)return;
+  var r=btn.getBoundingClientRect();
+  var pop=document.createElement('div');
+  pop.className='emopop';
+  pop.innerHTML=EMOJIS.map(function(e){return '<button type="button" onclick="bf.sendEmoji(\''+e+'\')">'+e+'</button>';}).join('');
+  document.body.appendChild(pop);
+  var left=r.right-pop.offsetWidth;
+  if(left<8)left=8;
+  pop.style.top=(r.bottom+6)+'px';
+  pop.style.left=left+'px';
+  audInit();SFX.tap();
+  setTimeout(function(){document.addEventListener('click',emoOutside,true);},0);
+}
+function emoOutside(ev){
+  var pop=document.querySelector('.emopop');
+  if(!pop)return;
+  if(pop.contains(ev.target))return;
+  if(ev.target&&ev.target.closest&&ev.target.closest('.emob'))return;
+  closeEmoBar();
+}
+function closeEmoBar(){
+  var pop=document.querySelector('.emopop');if(pop&&pop.parentNode)pop.parentNode.removeChild(pop);
+  document.removeEventListener('click',emoOutside,true);
+}
+function sendEmoji(e){
+  if(EMOJIS.indexOf(e)<0)return;
+  closeEmoBar();
+  audInit();SFX.tap();
+  showEmoji(me(),e);
+  netSend({type:'emoji',emoji:e});
+}
+function showEmoji(pi,emoji){
+  if(!s||EMOJIS.indexOf(emoji)<0)return;
+  var el=document.createElement('div');
+  el.textContent=emoji;
+  if(pi===me()){
+    el.className='emoRx self';
+  }else{
+    var seat=document.querySelector('.gt-seat[data-pi="'+pi+'"]');
+    var av=seat?seat.querySelector('.gt-av'):null;
+    if(!av)return;
+    var r=av.getBoundingClientRect();
+    el.className='emoRx';
+    el.style.left=(r.left+r.width/2)+'px';
+    el.style.top=(r.top-4)+'px';
+  }
+  document.body.appendChild(el);
+  setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},2000);
 }
 
 function playDealAnimation(np,cb){
@@ -1452,6 +1546,109 @@ function playDealAnimation(np,cb){
   },totalDur+400); // son kart düştükten 400ms sonra geçiş
 }
 
+function prefersReducedMotion(){
+  return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches);
+}
+
+// Kartların (ghost) verilen kaynak dikdörtgenlerinden masanın ortasına uçması — 300ms
+function flyToPile(srcRects,faces){
+  if(!srcRects||!srcRects.length||prefersReducedMotion())return;
+  var ctr=document.getElementById('gtCenter');if(!ctr)return;
+  var tgt=ctr.querySelector('.gt-pile')||ctr.querySelector('.gt-empty')||ctr;
+  var tr=tgt.getBoundingClientRect();
+  var tx=tr.left+tr.width/2, ty=tr.top+tr.height/2;
+  srcRects.forEach(function(sr,i){
+    var el=document.createElement('div');
+    el.className='flyCard';
+    el.style.left=sr.left+'px';
+    el.style.top=sr.top+'px';
+    el.style.opacity='0';
+    el.innerHTML=faces[i];
+    document.body.appendChild(el);
+    var sx=sr.left+sr.width/2, sy=sr.top+sr.height/2;
+    var dx=tx-sx, dy=ty-sy;
+    var rot=(Math.random()*36-18);
+    var jitter=(Math.random()*10-5);
+    var delay=i*55;
+    setTimeout(function(){
+      el.style.opacity='1';
+      // ilk kare: kaynak konumda görünür
+      requestAnimationFrame(function(){
+        el.style.transition='transform .30s cubic-bezier(0.35,0.6,0.25,1),opacity .30s ease';
+        el.style.transform='translate('+(dx+jitter)+'px,'+dy+'px) rotate('+rot.toFixed(1)+'deg) scale(0.9)';
+      });
+    },delay);
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},delay+360);
+  });
+}
+
+// Rakip oyuncunun koltuğundan (kapalı kart olarak) masaya kart uçur
+function flyFromSeat(pi,count){
+  if(prefersReducedMotion())return;
+  var seat=document.querySelector('.gt-seat[data-pi="'+pi+'"]');if(!seat)return;
+  var av=seat.querySelector('.gt-av')||seat;
+  var r=av.getBoundingClientRect();
+  var n=Math.min(count||1,3);
+  var rects=[],faces=[];
+  for(var i=0;i<n;i++){rects.push(r);faces.push(ch({},{bk:true}));}
+  flyToPile(rects,faces);
+}
+
+// Kazanma konfetisi — sade, kısa (yukarıdan düşen kağıt parçacıkları), abartısız
+function launchConfetti(){
+  if(prefersReducedMotion())return;
+  var old=document.querySelector('.confettiCv');if(old&&old.parentNode)old.parentNode.removeChild(old);
+  var W=window.innerWidth,H=window.innerHeight;
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var cv=document.createElement('canvas');
+  cv.className='confettiCv';
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9600';
+  document.body.appendChild(cv);
+  var ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+  var colors=['#d4af37','#a8852a','#fbf6e8','#a02a2a','#5fd478'];
+  var N=window.innerWidth<520?42:56;
+  var parts=[];
+  for(var i=0;i<N;i++){
+    parts.push({
+      x:Math.random()*W,
+      y:-20-Math.random()*H*0.6,
+      vx:(Math.random()-0.5)*0.9,
+      vy:1.6+Math.random()*2.2,
+      w:5+Math.random()*4,
+      h:8+Math.random()*5,
+      rot:Math.random()*Math.PI,
+      vr:(Math.random()-0.5)*0.22,
+      sway:Math.random()*Math.PI*2,
+      col:colors[(Math.random()*colors.length)|0]
+    });
+  }
+  var start=null,dur=2600;
+  function frame(t){
+    if(start===null)start=t;
+    var el=t-start;
+    var fade=el>dur-600?Math.max(0,(dur-el)/600):1;
+    ctx.clearRect(0,0,W,H);
+    for(var j=0;j<parts.length;j++){
+      var p=parts[j];
+      p.sway+=0.05;
+      p.x+=p.vx+Math.sin(p.sway)*0.6;
+      p.y+=p.vy;
+      p.rot+=p.vr;
+      ctx.save();
+      ctx.globalAlpha=fade;
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle=p.col;
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      ctx.restore();
+    }
+    if(el<dur){requestAnimationFrame(frame);}
+    else if(cv.parentNode){cv.parentNode.removeChild(cv);}
+  }
+  requestAnimationFrame(frame);
+}
+
 function sg(n,opps,mode){
   clrt();audInit();chReset();
   if(net&&net.disconnect){try{net.disconnect();}catch(e){}net=null;}
@@ -1461,7 +1658,9 @@ function sg(n,opps,mode){
   var d=sh(md());
   var h=[];for(var i=0;i<n;i++)h.push([]);
   var dPi=0;while(d.length>0){h[dPi].push(d.pop());dPi=(dPi+1)%n;}
-  s={np:n,mode:mode,h:h.map(srt),pl:[],cp:0,cri:0,lp:null,sl:[],ph:'p',go:false,wn:null,lg:[],rv:null,cl:false,gi:s?s.gi+1:1,dec:{},cd:null,pendClaim:null};
+  var statInit={bluffs:0,caught:0,maxPile:0,streak:0,maxStreak:0,succ:[]};
+  for(var si=0;si<n;si++)statInit.succ.push(0);
+  s={np:n,mode:mode,h:h.map(srt),pl:[],cp:0,cri:0,lp:null,sl:[],ph:'p',go:false,wn:null,lg:[],rv:null,cl:false,gi:s?s.gi+1:1,dec:{},cd:null,pendClaim:null,stats:statInit};
   if(mode==='classic')lg(n+' ki\u015filik klasik oyun ba\u015flad\u0131. As (A) oyna.');
   else lg(n+' ki\u015filik serbest oyun ba\u015flad\u0131. \u0130stedi\u011fin rank\'i oyna.');
   // Oyun ekranını boş hazırla, kart deal animasyonu oynatırken render edilmesin
@@ -1678,10 +1877,25 @@ function rd(){
     var w=s.wn;var iw=w===me();
     var dlt=CHIPS.delta;var dCls=dlt>0?'pos':(dlt<0?'neg':'zero');var dStr=(dlt>0?'+':'')+dlt;
     var chipSum='';
-    r.innerHTML='<button class="menb" onclick="bf.omen()" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none"><path d="M12 15.5C13.933 15.5 15.5 13.933 15.5 12C15.5 10.067 13.933 8.5 12 8.5C10.067 8.5 8.5 10.067 8.5 12C8.5 13.933 10.067 15.5 12 15.5Z" stroke="#161311" stroke-width="1.6"/><path d="M19.43 12.98C19.47 12.66 19.5 12.34 19.5 12C19.5 11.66 19.47 11.34 19.43 11.02L21.54 9.37C21.73 9.22 21.78 8.95 21.66 8.73L19.66 5.27C19.54 5.05 19.27 4.97 19.05 5.05L16.56 6.05C16.04 5.65 15.48 5.32 14.87 5.07L14.49 2.42C14.46 2.18 14.25 2 14 2H10C9.75 2 9.54 2.18 9.51 2.42L9.13 5.07C8.52 5.32 7.96 5.66 7.44 6.05L4.95 5.05C4.72 4.96 4.46 5.05 4.34 5.27L2.34 8.73C2.21 8.95 2.27 9.22 2.46 9.37L4.57 11.02C4.53 11.34 4.5 11.67 4.5 12C4.5 12.33 4.53 12.66 4.57 12.98L2.46 14.63C2.27 14.78 2.21 15.05 2.34 15.27L4.34 18.73C4.46 18.95 4.73 19.03 4.95 18.95L7.44 17.95C7.96 18.35 8.52 18.68 9.13 18.93L9.51 21.58C9.54 21.82 9.75 22 10 22H14C14.25 22 14.46 21.82 14.49 21.58L14.87 18.93C15.48 18.68 16.04 18.34 16.56 17.95L19.05 18.95C19.28 19.04 19.54 18.95 19.66 18.73L21.66 15.27C21.78 15.05 21.73 14.78 21.54 14.63L19.43 12.98Z" stroke="#161311" stroke-width="1.6" stroke-linejoin="round"/></svg></button><div class="os"><div class="ot '+(iw?'w':'l')+'">'+(iw?'Kazand\u0131n!':no(w)+' kazand\u0131')+'</div><div class="ou">'+(iw?'T\u00fcm kartlardan kurtuldun.':'Bir dahaki sefere.')+'</div>'+chipSum+'<div class="ab"><button class="btn-her pr" onclick="bf.ww()">Ana men\u00fc</button><button class="btn-her" onclick="bf.sg('+s.np+',null,\''+s.mode+'\')">Tekrar ('+s.np+' oyuncu)</button></div></div>'+lh();
+    var statsSum='';
+    if(s.stats){
+      var st=s.stats;var topB='',topN=0;
+      for(var bi=0;bi<st.succ.length;bi++){var bv=st.succ[bi]||0;if(bv>topN){topN=bv;topB=no(bi);}}
+      statsSum='<div class="ostats">'
+        +'<div class="osTitle">Oyun İstatistikleri</div>'
+        +'<div class="osRow"><span class="l">Toplam blöf</span><span class="v">'+st.bluffs+'</span></div>'
+        +'<div class="osRow"><span class="l">Yakalanan blöf</span><span class="v">'+st.caught+'</span></div>'
+        +'<div class="osRow"><span class="l">En büyük deste</span><span class="v">'+st.maxPile+' kart</span></div>'
+        +'<div class="osRow"><span class="l">En uzun blöf serisi</span><span class="v">'+st.maxStreak+'</span></div>'
+        +'<div class="osBest">En başarılı blöfçü: <b>'+(topN>0?esc(topB):'—')+'</b>'+(topN>0?' ('+topN+' başarılı blöf)':'')+'</div>'
+        +'</div>';
+    }
+    r.innerHTML='<button class="menb" onclick="bf.omen()" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none"><path d="M12 15.5C13.933 15.5 15.5 13.933 15.5 12C15.5 10.067 13.933 8.5 12 8.5C10.067 8.5 8.5 10.067 8.5 12C8.5 13.933 10.067 15.5 12 15.5Z" stroke="#161311" stroke-width="1.6"/><path d="M19.43 12.98C19.47 12.66 19.5 12.34 19.5 12C19.5 11.66 19.47 11.34 19.43 11.02L21.54 9.37C21.73 9.22 21.78 8.95 21.66 8.73L19.66 5.27C19.54 5.05 19.27 4.97 19.05 5.05L16.56 6.05C16.04 5.65 15.48 5.32 14.87 5.07L14.49 2.42C14.46 2.18 14.25 2 14 2H10C9.75 2 9.54 2.18 9.51 2.42L9.13 5.07C8.52 5.32 7.96 5.66 7.44 6.05L4.95 5.05C4.72 4.96 4.46 5.05 4.34 5.27L2.34 8.73C2.21 8.95 2.27 9.22 2.46 9.37L4.57 11.02C4.53 11.34 4.5 11.67 4.5 12C4.5 12.33 4.53 12.66 4.57 12.98L2.46 14.63C2.27 14.78 2.21 15.05 2.34 15.27L4.34 18.73C4.46 18.95 4.73 19.03 4.95 18.95L7.44 17.95C7.96 18.35 8.52 18.68 9.13 18.93L9.51 21.58C9.54 21.82 9.75 22 10 22H14C14.25 22 14.46 21.82 14.49 21.58L14.87 18.93C15.48 18.68 16.04 18.34 16.56 17.95L19.05 18.95C19.28 19.04 19.54 18.95 19.66 18.73L21.66 15.27C21.78 15.05 21.73 14.78 21.54 14.63L19.43 12.98Z" stroke="#161311" stroke-width="1.6" stroke-linejoin="round"/></svg></button><div class="os"><div class="ot '+(iw?'w':'l')+'">'+(iw?'Kazand\u0131n!':no(w)+' kazand\u0131')+'</div><div class="ou">'+(iw?'T\u00fcm kartlardan kurtuldun.':'Bir dahaki sefere.')+'</div>'+chipSum+statsSum+'<div class="ab"><button class="btn-her pr" onclick="bf.ww()">Ana men\u00fc</button><button class="btn-her" onclick="bf.sg('+s.np+',null,\''+s.mode+'\')">Tekrar ('+s.np+' oyuncu)</button></div></div>'+lh();
+    if(iw&&!s._cf){s._cf=true;launchConfetti();}
     return;
   }
   var h='<button class="menb" onclick="bf.omen()" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none"><path d="M12 15.5C13.933 15.5 15.5 13.933 15.5 12C15.5 10.067 13.933 8.5 12 8.5C10.067 8.5 8.5 10.067 8.5 12C8.5 13.933 10.067 15.5 12 15.5Z" stroke="#161311" stroke-width="1.6"/><path d="M19.43 12.98C19.47 12.66 19.5 12.34 19.5 12C19.5 11.66 19.47 11.34 19.43 11.02L21.54 9.37C21.73 9.22 21.78 8.95 21.66 8.73L19.66 5.27C19.54 5.05 19.27 4.97 19.05 5.05L16.56 6.05C16.04 5.65 15.48 5.32 14.87 5.07L14.49 2.42C14.46 2.18 14.25 2 14 2H10C9.75 2 9.54 2.18 9.51 2.42L9.13 5.07C8.52 5.32 7.96 5.66 7.44 6.05L4.95 5.05C4.72 4.96 4.46 5.05 4.34 5.27L2.34 8.73C2.21 8.95 2.27 9.22 2.46 9.37L4.57 11.02C4.53 11.34 4.5 11.67 4.5 12C4.5 12.33 4.53 12.66 4.57 12.98L2.46 14.63C2.27 14.78 2.21 15.05 2.34 15.27L4.34 18.73C4.46 18.95 4.73 19.03 4.95 18.95L7.44 17.95C7.96 18.35 8.52 18.68 9.13 18.93L9.51 21.58C9.54 21.82 9.75 22 10 22H14C14.25 22 14.46 21.82 14.49 21.58L14.87 18.93C15.48 18.68 16.04 18.34 16.56 17.95L19.05 18.95C19.28 19.04 19.54 18.95 19.66 18.73L21.66 15.27C21.78 15.05 21.73 14.78 21.54 14.63L19.43 12.98Z" stroke="#161311" stroke-width="1.6" stroke-linejoin="round"/></svg></button>';
+  h+='<button class="emob" onclick="bf.emoBar(event)" aria-label="Emoji gönder">🙂</button>';
   var st='';
   if(s.ph==='p')st=s.cp===me()?'<span class="yt">Sen oynuyorsun</span>':no(s.cp)+' oynuyor<span class="dt"></span>';
   else if(s.ph==='c'){var l0=s.lp;st=l0.p===me()?'Bekleniyor<span class="dt"></span>':no(l0.p)+' oynad\u0131';}
@@ -1902,10 +2116,21 @@ function psl(claimRank){
   if(s.mode==='free'&&!claimRank)return;
   var ix=s.sl.slice().sort(function(a,b){return b-a;});
   var cd=ix.map(function(i){return s.h[meIx][i];});
+  // Uçuş animasyonu için seçili kartların ekran konumlarını render'dan önce yakala
+  var flyRects=[],flyFaces=[];
+  var hrEl=document.querySelector('.hr');
+  if(hrEl){
+    var kEls=hrEl.querySelectorAll('.k');
+    ix.forEach(function(i){
+      var kel=kEls[i];
+      if(kel){flyRects.push(kel.getBoundingClientRect());flyFaces.push(ch(s.h[meIx][i]));}
+    });
+  }
   ix.forEach(function(i){s.h[meIx].splice(i,1);});
   s.sl=[];SFX.play();
   var cr=claimRank||rk();
   cpl(meIx,cd,cr);
+  flyToPile(flyRects,flyFaces);
   netSend({type:'play',count:cd.length,claim:cr,cards:cd});
 }
 
@@ -1913,11 +2138,19 @@ function cpl(pi,cd,claimRank){
   var cr=claimRank||rk();
   s.lp={p:pi,cr:cr,cc:cd.length,ac:cd};
   s.pl=s.pl.concat(cd);
+  // İstatistik: blöf mü, deste boyutu, blöf serisi
+  if(s.stats){
+    var isBluff=cd.some(function(c){return c.r!==cr;});
+    if(isBluff){s.stats.bluffs++;s.stats.streak++;if(s.stats.streak>s.stats.maxStreak)s.stats.maxStreak=s.stats.streak;}
+    else{s.stats.streak=0;}
+    if(s.pl.length>s.stats.maxPile)s.stats.maxPile=s.pl.length;
+  }
   s.ph='c';s.cl=false;s.dec={};
   if(pi!==0)SFX.play();
   lg(no(pi)+': "'+cd.length+' '+cr+'"'+(s.h[pi].length===0?' (son kart!)':''));
   updateTopBar();updateOpps();updatePile();updateMyPill();updateAB();
   if(pi===me())updateHand();
+  else flyFromSeat(pi,cd.length);
   sc();
 }
 
@@ -1943,6 +2176,8 @@ function sc(){
       if(w){
         s.cl=true;clrt();s.cd=null;
         s.dec[ai]='chl';SFX.bluffYell(true);updateOpps();updateAB();
+        var che=['👀','😂','💀','😤'][Math.floor(Math.random()*4)];
+        showEmoji(ai,che);
         setTimeout(function(){if(s.gi!==gi)return;rc(ai);},1100);
       }else{
         s.dec[ai]='bel';SFX.believe();updateOpps();updateAB();
@@ -2009,6 +2244,8 @@ function rc(ci){
   var l=s.lp;
   var meIx=me();
   var wb=l.ac.some(function(c){return c.r!==l.cr;});
+  // İstatistik: blöf yakalandı → seri sıfırlanır
+  if(s.stats&&wb){s.stats.caught++;s.stats.streak=0;}
   var gi=s.gi;var msg,li;
   if(wb){
     li=l.p;
@@ -2046,6 +2283,11 @@ function rc(ci){
 
 function pn(){
   var meIx=me();
+  // \u0130statistik: kimse bl\u00f6f demedi \u2014 son hamle bl\u00f6fse ba\u015far\u0131l\u0131 bl\u00f6f say\u0131l\u0131r
+  if(s.stats&&s.lp){
+    var wasBluff=s.lp.ac.some(function(c){return c.r!==s.lp.cr;});
+    if(wasBluff){if(s.stats.succ[s.lp.p]==null)s.stats.succ[s.lp.p]=0;s.stats.succ[s.lp.p]++;}
+  }
   if(s.lp&&s.lp.p===meIx)chAward(30,'Bl\u00f6f\u00fcn ge\u00e7ti');
   s.lp=null;
   var wn=[];for(var i=0;i<s.np;i++)if(s.h[i].length===0)wn.push(i);
@@ -2067,6 +2309,11 @@ function sa(){
       if(ix>=0)s.h[ai].splice(ix,1);
     }
     cpl(ai,mv.ac,mv.claim);
+    // AI rakip her hamlede %20 ihtimalle emoji atsın
+    if(Math.random()<0.2){
+      var ae=EMOJIS[Math.floor(Math.random()*EMOJIS.length)];
+      setTimeout(function(){if(s&&s.gi===gi)showEmoji(ai,ae);},450);
+    }
   },1100+Math.random()*900);
 }
 
@@ -2191,7 +2438,7 @@ function fallbackCopy(text){
   }catch(e){console.warn('copy fail',e);}
 }
 
-window.bf={ww:ww,sg:sg,tc:tc,psl:psl,cs:cs,bl:bl,pa:pa,mof:mof,mon:mon,mhost:mhost,mjoin:mjoin,host:host,hostMode:hostMode,join:join,startOnline:startOnline,omen:omen,cmen:cmen,vch:vch,mtog:mtog,quit:quit,quitConf:quitConf,cancelQuit:cancelQuit,adW:adWatch,chs:chs,openChip:openChip,openFr:openFriends,frAddDlg:frAddDlg,frDoAdd:frDoAdd,frRm:frRm,frInv:frInv,modeSel:modeSel,startMode:startMode,copyCode:copyCode,shareLink:shareLink,openProf:openProf,closeProf:closeProf,selAv:selAv,saveProf:saveProf};
+window.bf={ww:ww,sg:sg,tc:tc,psl:psl,cs:cs,bl:bl,pa:pa,mof:mof,mon:mon,mhost:mhost,mjoin:mjoin,host:host,hostMode:hostMode,join:join,startOnline:startOnline,omen:omen,cmen:cmen,vch:vch,mtog:mtog,quit:quit,quitConf:quitConf,cancelQuit:cancelQuit,adW:adWatch,chs:chs,openChip:openChip,openFr:openFriends,frAddDlg:frAddDlg,frDoAdd:frDoAdd,frRm:frRm,frInv:frInv,modeSel:modeSel,startMode:startMode,copyCode:copyCode,shareLink:shareLink,openProf:openProf,closeProf:closeProf,selAv:selAv,saveProf:saveProf,emoBar:emoBar,sendEmoji:sendEmoji};
 
 // URL'de oda kodu varsa direkt o odaya katılma akışını aç
 function checkInviteLink(){

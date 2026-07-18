@@ -1,0 +1,15 @@
+{
+  "appId": "com.onurilgin.blof",
+  "appName": "Blöf!",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 2000,
+      "backgroundColor": "#2b0c0c",
+      "showSpinner": false
+    }
+  }
+}

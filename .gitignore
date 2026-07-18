@@ -1,0 +1,13 @@
+# Capacitor build çıktısı (build.js ile üretilir)
+www/
+
+# Bağımlılıklar
+node_modules/
+
+# Native platform klasörleri (cap add ile üretilir)
+/ios/
+/android/
+
+# Sistem
+.DS_Store
+Thumbs.db
